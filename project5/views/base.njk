@@ -5,21 +5,21 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 
-<body>
+<body class="{% block bodyClass %}{% endblock %}">
     <div class="icons">
         <div class="shortcut"><img src="/images/pc.png" alt="" class="icon"><span>Birthday PC</span></div>
         {# before the question is answered they stay ??? #}
         {% if unlocked %}
         <a class="shortcut glow" href="/folder/photos"><img src="/images/folder-yellow.png" alt=""
                 class="icon"><span>Photos</span></a>
-        <a class="shortcut glow" href="/folder/letter"><img src="/images/folder-blue.png" alt="" class="icon"><span>A
+        <a class="shortcut glow" href="/folder/letter"><img src="/images/envelope.png" alt="" class="icon"><span>A
                 Letter</span></a>
-        <a class="shortcut glow" href="/folder/cake"><img src="/images/folder-green.png" alt=""
+        <a class="shortcut glow" href="/folder/cake"><img src="/images/cake-icon.png" alt=""
                 class="icon"><span>Cake</span></a>
         {% else %}
         <div class="shortcut"><img src="/images/folder-yellow.png" alt="" class="icon"><span>???</span></div>
-        <div class="shortcut"><img src="/images/folder-blue.png" alt="" class="icon"><span>???</span></div>
-        <div class="shortcut"><img src="/images/folder-green.png" alt="" class="icon"><span>???</span></div>
+        <div class="shortcut"><img src="/images/envelope.png" alt="" class="icon"><span>???</span></div>
+        <div class="shortcut"><img src="/images/cake-icon.png" alt="" class="icon"><span>???</span></div>
         {% endif %}
     </div>
     <div class="apps">
@@ -39,13 +39,14 @@
                 Bin</span></a>
         <a class="shortcut" href="/app/cat"><img src="/images/cat.png" alt="" class="icon"><span>cat.exe</span></a>
     </div>
+    <img class="deskCat" src="/images/desktop-cat.gif" alt="" aria-hidden="true">
     <main>{% block content %}{% endblock %}</main>
     {% if not unlocked %}
     <div class="bdayPops{% if jokeOpen %} closed{% endif %}" id="bdayPops">
         <section class="window bdayPop firPopup" id="popup0">
             <div class="bar">System update</div>
             <div class="inside">
-                <h1>Age update available.</h1>
+                <h1 id="ageTitle">Age update available.</h1>
                 <p>A new year is ready to install.</p><button type="button" class="update">Update now</button> <button
                     type="button" class="update">Update later</button>
             </div>
@@ -61,8 +62,8 @@
         <section class="window bdayPop thrPopup" id="popup2">
             <div class="bar">Suspicious file detected</div>
             <div class="inside">
-                <h1>birthday.exe wants to open.</h1>
-                <p>is your name “betta”?</p><button type="button" id="openGift">Okay...?</button>
+                <h1 id="bdayTitle">birthday.exe wants to open.</h1>
+                <p>planted by Kiki :3</p><p>is your name “Betta”?</p><button type="button" id="openGift">yes...?</button>
             </div>
         </section>
     </div>
@@ -79,7 +80,6 @@
     </section>
     {% endif %}
     <div class="taskbar">
-        <a class="button" href="/?birthday=test">Test birthday</a>
         <form method="POST" action="/reset"><button type="submit">Restart</button></form>
         {% if testBirthday %}<span id="testDate">Test: Dec 10</span>{% endif %}
         <span class="date" id="clock">--:--:--</span>

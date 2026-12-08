@@ -10,41 +10,44 @@
 }
 body {
     margin: 0;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     background: #252525 url("/images/desktop-background.jpg") center / cover no-repeat fixed;
     color: #202020;
     font-family: "Desktop", Arial, sans-serif;
-    font-size: 18px;
+    font-size: 20px;
 }
 p {
-    line-height: 1.4;
+    line-height: 1.55;
 }
 h1 {
-    font-size: 26px;
+    font-size: 28px;
     margin: 8px 0 16px;
 }
 main {
-    padding: 35px 24px 110px 405px;
+    position: relative;
+    padding: 24px 20px 85px 340px;
 }
 
-/* desktop shortcuts share one icon stylebutcolumn positions differ*/
+/* same icon style, different columns */
 .icons, .apps {
     position: fixed;
-    top: 24px;
+    top: 20px;
 }
 .icons {
     left: 20px;
-    width: 120px;
+    width: 100px;
 }
 .apps {
-    left: 150px;
-    width: 240px;
+    left: 130px;
+    width: 200px;
     display: grid;
-    grid-template-columns: 120px 120px;
+    grid-template-columns: 100px 100px;
 }
 .shortcut {
     display: block;
-    margin-bottom: 30px;
+    margin-bottom: 18px;
+    font-size: 18px;
     text-align: center;
     color: white;
     text-decoration: none;
@@ -56,8 +59,6 @@ main {
 }
 .icon {
     display: block;
-    width: 80px;
-    height: 80px;
     margin: 0 auto 8px;
 }
 
@@ -81,6 +82,7 @@ main {
     justify-content: space-between;
 }
 .bar {
+    flex-shrink: 0;
     gap: 10px;
     padding: 5px 7px;
     background: #000080;
@@ -104,7 +106,7 @@ button:active, .button:active {
     padding: 0 4px;
     color: #111;
     text-decoration: none;
-    font-size: 22px;
+    font-size: 20px;
     line-height: 20px;
 }
 .menu {
@@ -118,7 +120,6 @@ button:active, .button:active {
 }
 .giftWin {
     max-width: 710px;
-    margin-top: 75px;
 }
 .cats {
     display: flex;
@@ -185,22 +186,16 @@ button:active, .button:active {
     min-height: 180px;
     padding: 28px;
 }
-.bdayPop h1 {
-    font-size: 24px;
-}
-.bdayPop.show, .jokeWin.show {
-    display: block;
-}
 .closed, .bdayPop.closed {
     display: none;
 }
-.closed.show {
+.bdayPop.show, .jokeWin.show, .closed.show {
     display: block;
 }
 
 /* the checkbox handles selection captcha*/
 .captcha {
-    max-width: 490px;
+    max-width: 390px;
 }
 .prompt {
     background: #003db5;
@@ -210,11 +205,10 @@ button:active, .button:active {
 }
 .prompt p {
     margin: 0;
-    font-size: 16px;
 }
 .photos {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 116px 116px 116px;
     gap: 4px;
     padding: 0 8px;
 }
@@ -230,31 +224,13 @@ button:active, .button:active {
     margin: 0;
     z-index: 1;
 }
-.photo span {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    aspect-ratio: 1;
-    background: #e6e4df;
-    text-align: center;
-    border: 2px inset #eee;
-    font-size: 16px;
-}
 .photo img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    display: block;
+    border: 2px inset #eee;
 }
 .message {
     padding: 0 12px;
     min-height: 40px;
-    font-size: 16px;
 }
 .buttons {
     gap: 12px;
@@ -276,20 +252,18 @@ button:active, .button:active {
     padding: 9px;
 }
 .stage {
-    height: 500px;
+    height: 420px;
     background: #eee;
     border: 2px inset white;
-}
-.stage img {
-    max-width: 100%;
-    max-height: 100%;
 }
 .filmstrip {
     display: flex;
     gap: 6px;
     padding: 10px;
-    overflow-x: auto;
-    border-top: 2px groove white;
+    flex-direction: column;
+    overflow-y: auto;
+    border-right: 2px groove white;
+    flex-shrink: 0;
 }
 .thumbnail {
     display: block;
@@ -303,9 +277,6 @@ button:active, .button:active {
 }
 .thumbnail img {
     display: block;
-    width: 64px;
-    height: 64px;
-    object-fit: cover;
 }
 .caption {
     padding: 14px 18px;
@@ -313,7 +284,7 @@ button:active, .button:active {
     border: 2px inset white;
 }
 .caption h2 {
-    font-size: 20px;
+    font-size: 28px;
     margin: 0 0 8px;
 }
 .caption p {
@@ -341,7 +312,7 @@ button:active, .button:active {
     white-space: nowrap;
 }
 
-/*  unlocked folders glow so he knows they can open now, not sure if this is necc*/
+/* glow shows which gifts can open */
 .glow .icon {
     animation: glow 2s infinite alternate;
 }
@@ -354,19 +325,8 @@ button:active, .button:active {
     }
 }
 
-.envelope {
-    text-align: center;
-    padding: 25px 0;
-}
-.envelope img {
-    display: block;
-    margin: 0 auto 20px;
-}
-
 .memoPic {
     display: block;
-    max-width: 100%;
-    height: auto;
     margin: 20px auto;
 }
 
@@ -375,7 +335,111 @@ button:active, .button:active {
 }
 .cake img {
     display: block;
-    max-width: 100%;
-    max-height: 480px;
     margin: 15px auto;
+}
+
+/* keep the desktop still, and scroll only the contents below the window title */
+.viewer, .giftWin, .captcha {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 100px);
+    overflow: hidden;
+}
+.scroll {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* the cutouts keep their original size */
+.item {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 4px;
+}
+.item img {
+    display: block;
+}
+
+/* cake opens on black, away from the desktop */
+.cakePage {
+    background: black;
+    color: white;
+}
+.cakePage .icons, .cakePage .apps, .cakePage .taskbar, .cakePage .deskCat {
+    display: none;
+}
+.cakeWin {
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    box-shadow: none;
+    background: black;
+}
+.cakeWin .bar, .cakeWin .inside {
+    background: black;
+    color: white;
+}
+.cakeWin .inside {
+    flex: 1;
+    text-align: center;
+}
+#endTitle {
+    font-size: 56px;
+}
+
+
+/* keep the thumbnails beside the photo while its message scrolls */
+.viewBody {
+    display: flex;
+    min-height: 0;
+}
+.viewMain {
+    flex: 1;
+    min-width: 0;
+}
+
+/* keep the six objects on one line, even in a narrower window */
+.choices {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.choices::-webkit-scrollbar {
+    display: none;
+}
+
+/* one cat escaped onto the desktop, behind the open windows */
+.deskCat {
+    position: fixed;
+    right: 20px;
+    bottom: 65px;
+    pointer-events: none;
+    animation: dance 2s infinite alternate;
+}
+@keyframes dance {
+    from {
+        transform: translateX(-25px);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+/* the photos scroll above verify, so the button stays reachable */
+.captcha form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.captcha .buttons {
+    flex-shrink: 0;
+    justify-content: flex-end;
 }

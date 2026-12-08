@@ -1,9 +1,17 @@
-{% extends "layouts/base.njk" %}
+{% extends "base.njk" %}
 {% set unlocked = true %}
 {% block title %}Betta: Picture Viewer{% endblock %}
 {% block content %}
 <section class="window viewer">
-    <div class="bar"><span>{{ photo.label }}: Picture Viewer</span><a class="close" href="/desktop" aria-label="Close viewer">×</a></div>
+    <div class="bar"><span>Picture Viewer</span><a class="close" href="/desktop" aria-label="Close viewer">×</a></div>
+    <div class="viewBody">
+    {# thumbnail click can also open#}
+    <div class="filmstrip">
+        {% for memory in memories %}
+        <a class="thumbnail{% if loop.index == number %} selected{% endif %}" href="/photo/{{ loop.index }}" aria-label="View {{ memory.label }}"><img src="/images/thumbs/photo{{ loop.index }}.png" alt="{{ memory.label }}"></a>
+        {% endfor %}
+    </div>
+    <div class="scroll viewMain">
     <div class="menu">Photos / Betta</div>
     <div class="stage"><img src="{{ photo.image }}" alt="{{ photo.label }}"></div>
     <div class="tools">
@@ -11,19 +19,30 @@
         <span>{{ number }} of {{ total }}</span>
         {% if number < total %}<a class="button" href="/photo/{{ next }}">Next</a>{% else %}<button disabled>Next</button>{% endif %}
     </div>
-    {# thumbnail click can also open#}
-    <div class="filmstrip">
-        {% for memory in memories %}
-        <a class="thumbnail{% if loop.index == number %} selected{% endif %}" href="/photo/{{ loop.index }}" aria-label="View {{ memory.label }}"><img src="{{ memory.image }}" alt="{{ memory.label }}"></a>
-        {% endfor %}
-    </div>
-    <div class="caption"><h2>{{ photo.label }}</h2>{% for paragraph in photo.memo %}<p>{{ paragraph }}</p>{% endfor %}
+    {% if not reveal %}
+    <form class="caption" id="memo" method="POST" action="/photo/{{ number }}#memo">
+        <p>Recall these photos as I do? Pick the object related to this memory.</p>
+        <div class="choices">
+        <button class="item" name="item" value="Cats" aria-label="cats"><img src="/images/objects/cats.png" alt="cats"></button>
+        <button class="item" name="item" value="Project" aria-label="controller"><img src="/images/objects/controller.png" alt="controller"></button>
+        <button class="item" name="item" value="Baymax" aria-label="Baymax"><img src="/images/objects/baymax.png" alt="Baymax"></button>
+        <button class="item" name="item" value="Certificate" aria-label="leech"><img src="/images/objects/character.png" alt="leech"></button>
+        <button class="item" name="item" value="Canyon" aria-label="mountains"><img src="/images/objects/arch.png" alt="mountains"></button>
+        <button class="item" name="item" value="Siblings" aria-label="clothes"><img src="/images/objects/clothes.png" alt="clothes"></button>
+        </div>
+        {% if message %}<p>{{ message }}</p>{% endif %}
+    </form>
+    {% else %}
+    <div class="caption" id="memo"><h2>{{ photo.label }}</h2>{% for paragraph in photo.memo %}<p>{{ paragraph }}</p>{% endfor %}
         {% if photo.label == 'Canyon' %}
         <img class="memoPic" src="/images/memories/stars.jpg" alt="Under the stars">
         <img class="memoPic" src="/images/memories/arch.jpg" alt="At the arch">
         {% elif photo.label == 'Project' %}
         <img class="memoPic" src="/images/memories/controller.jpg" alt="Your controller">
         {% endif %}
+    </div>
+    {% endif %}
+    </div>
     </div>
 </section>
 {% endblock %}

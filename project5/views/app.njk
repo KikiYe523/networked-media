@@ -1,9 +1,9 @@
-{% extends "layouts/base.njk" %}
+{% extends "base.njk" %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
 <section class="window giftWin">
     <div class="bar"><span>{{ title }}</span><a class="close" href="/" aria-label="Close window">×</a></div>
-    <div class="inside">
+    <div class="inside scroll">
         <h1>{{ message }}</h1>
         <div class="cats">
             <img src="/images/cats/cat1.gif" alt="Cat">

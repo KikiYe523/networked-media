@@ -1,18 +1,16 @@
-{% extends "layouts/base.njk" %}
+{% extends "base.njk" %}
 {% set unlocked = true %}
 {% block title %}Your birthday desktop{% endblock %}
+{% block bodyClass %}{% if folder == 'cake' %}cakePage{% endif %}{% endblock %}
 {% block content %}
-<section class="window giftWin">
+<section class="window giftWin{% if folder == 'cake' %} cakeWin{% endif %}">
     <div class="bar">
-        <span>{% if folder == 'letter' %}A letter.txt{% else %}Cake{% endif %}</span>
+        <span>{% if folder == 'letter' %}A letter.txt{% endif %}</span>
         <a class="close" href="/desktop" aria-label="Close window">×</a>
     </div>
-    <div class="inside">
+    <div class="inside scroll">
         {% if folder == 'letter' %}
-            <div id="envelope" class="envelope">
-                <img src="/images/envelope.png" alt="Closed envelope">
-                <button type="button" id="openLetter">Open</button>
-            </div>
+            <h1 id="letterIntro">okay, jokes aside</h1>
             <div id="letter" class="closed">
                 <img class="memoPic" src="/images/memories/birthday-kids.png" alt="Our childhood birthday">
                 <h1>Betta,</h1>
@@ -25,21 +23,20 @@
                 <p>I hope this next year is good to you. I hope you get to keep making things you’re excited about, spend time with people you feel comfortable around, and have days when you don’t need to figure everything out.</p>
                 <p>And I hope we talk more. You can call me about something small, something stupid, or absolutely nothing. I’d like that.</p>
                 <p>Happy birthday. I love you 🫶</p>
-                <p>Your little sister</p>
+                <p>your little sis, Kiki</p>
             </div>
         {% elif folder == 'cake' %}
-            <div class="cake" id="wish">
-                <h1>Make a wish</h1>
-                <p>Keep it to yourself. Take your time.</p>
-                <img id="cakePic" src="/images/cake-lit.png" alt="Birthday cake">
+            <div class="cake">
+                <h1 id="wishTitle">close your eyes and make a wish</h1>
+                <img id="cakePic" src="/images/cake-lit.gif" alt="Birthday cake">
                 <button type="button" id="wishBtn">I made my wish</button>
-                <button type="button" id="nextBtn" class="closed">Continue</button>
             </div>
             <div id="ending" class="closed">
-                <h1>Happy 22, Betta!</h1>
-                <img class="memoPic" src="/images/birthday.jpg" alt="Happy birthday">
+                <h1 id="endTitle">Happy 22, Betta!</h1>
+                <img class="memoPic" src="/images/birthday-final.png" alt="Happy birthday">
                 <p>Hope there’s lots to look forward to this year. More things to make, more places to go, and more time together.</p>
                 <p>Love you. Call me when you’ve had some actual cake.</p>
+                <p>— Kiki</p>
             </div>
         {% endif %}
     </div>
