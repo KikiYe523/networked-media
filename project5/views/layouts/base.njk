@@ -1,0 +1,90 @@
+<html>
+
+<head>
+    <title>{% block title %}Birthday delivery{% endblock %}</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="icons">
+        <div class="shortcut"><img src="/images/pc.png" alt="" class="icon"><span>Birthday PC</span></div>
+        {# before the question is answered they stay ??? #}
+        {% if unlocked %}
+        <a class="shortcut glow" href="/folder/photos"><img src="/images/folder-yellow.png" alt=""
+                class="icon"><span>Photos</span></a>
+        <a class="shortcut glow" href="/folder/letter"><img src="/images/folder-blue.png" alt="" class="icon"><span>A
+                Letter</span></a>
+        <a class="shortcut glow" href="/folder/cake"><img src="/images/folder-green.png" alt=""
+                class="icon"><span>Cake</span></a>
+        {% else %}
+        <div class="shortcut"><img src="/images/folder-yellow.png" alt="" class="icon"><span>???</span></div>
+        <div class="shortcut"><img src="/images/folder-blue.png" alt="" class="icon"><span>???</span></div>
+        <div class="shortcut"><img src="/images/folder-green.png" alt="" class="icon"><span>???</span></div>
+        {% endif %}
+    </div>
+    <div class="apps">
+        <a class="shortcut" href="/app/apex"><img src="/images/apex.png" alt="" class="icon"><span>Apex</span></a>
+        <a class="shortcut" href="/app/blender"><img src="/images/blender.png" alt=""
+                class="icon"><span>Blender</span></a>
+        <a class="shortcut" href="/app/discord"><img src="/images/discord.png" alt=""
+                class="icon"><span>Discord</span></a>
+        <a class="shortcut" href="/app/games"><img src="/images/game-logo.png" alt=""
+                class="icon"><span>Games</span></a>
+        <a class="shortcut" href="/app/minecraft"><img src="/images/minecraft.png" alt=""
+                class="icon"><span>Minecraft</span></a>
+        <a class="shortcut" href="/app/photoshop"><img src="/images/photoshop.png" alt=""
+                class="icon"><span>Photoshop</span></a>
+        <a class="shortcut" href="/app/steam"><img src="/images/steam.png" alt="" class="icon"><span>Steam</span></a>
+        <a class="shortcut" href="/app/bin"><img src="/images/recycle-bin.png" alt="" class="icon"><span>Recycle
+                Bin</span></a>
+        <a class="shortcut" href="/app/cat"><img src="/images/cat.png" alt="" class="icon"><span>cat.exe</span></a>
+    </div>
+    <main>{% block content %}{% endblock %}</main>
+    {% if not unlocked %}
+    <div class="bdayPops{% if jokeOpen %} closed{% endif %}" id="bdayPops">
+        <section class="window bdayPop firPopup" id="popup0">
+            <div class="bar">System update</div>
+            <div class="inside">
+                <h1>Age update available.</h1>
+                <p>A new year is ready to install.</p><button type="button" class="update">Update now</button> <button
+                    type="button" class="update">Update later</button>
+            </div>
+        </section>
+        <section class="window bdayPop secPopup" id="popup1">
+            <div class="bar">Installing update</div>
+            <div class="inside">
+                <h1>Updating now.</h1>
+                <p>“Later” was more of a suggestion. This update is mandatory.</p><button type="button" id="fine">Okay,
+                    fine</button>
+            </div>
+        </section>
+        <section class="window bdayPop thrPopup" id="popup2">
+            <div class="bar">Suspicious file detected</div>
+            <div class="inside">
+                <h1>birthday.exe wants to open.</h1>
+                <p>is your name “betta”?</p><button type="button" id="openGift">Okay...?</button>
+            </div>
+        </section>
+    </div>
+    <section class="window jokeWin{% if jokeOpen %} show{% endif %}" id="jokeWin">
+        <div class="bar">One quick question...</div>
+        <form method="POST" action="/unlock" class="inside name">
+            <label for="answer">{{ question or 'What is your absolute favorite character right now?' }}</label>
+            <input type="text" id="answer" name="answer" maxlength="100" required>
+            <p>Well, he’s pretty furry.</p>
+            {% if testBirthday %}<input type="hidden" name="testBirthday" value="yes">{% endif %}
+            <p>{{ message }}</p>
+            <button type="submit">Let me in</button>
+        </form>
+    </section>
+    {% endif %}
+    <div class="taskbar">
+        <a class="button" href="/?birthday=test">Test birthday</a>
+        <form method="POST" action="/reset"><button type="submit">Restart</button></form>
+        {% if testBirthday %}<span id="testDate">Test: Dec 10</span>{% endif %}
+        <span class="date" id="clock">--:--:--</span>
+    </div>
+    <script src="/main.js"></script>
+</body>
+
+</html>

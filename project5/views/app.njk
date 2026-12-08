@@ -1,0 +1,17 @@
+{% extends "layouts/base.njk" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="window giftWin">
+    <div class="bar"><span>{{ title }}</span><a class="close" href="/" aria-label="Close window">×</a></div>
+    <div class="inside">
+        <h1>{{ message }}</h1>
+        <div class="cats">
+            <img src="/images/cats/cat1.gif" alt="Cat">
+            <img src="/images/cats/cat2.gif" alt="Cat">
+            <img src="/images/cats/cat3.gif" alt="Cat">
+            <img src="/images/cats/cat5.gif" alt="Cat">
+            <img src="/images/cats/cat6.gif" alt="Cat">
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "layouts/base.njk" %}
+{% set unlocked = true %}
+{% block title %}Human verification{% endblock %}
+{% block content %}
+<section class="window captcha">
+    <div class="bar"><span>Human verification</span><a class="close" href="/desktop" aria-label="Close Photos">×</a></div>
+    <form method="POST" action="/verify">
+        <div class="prompt">
+            <p>Select all images containing</p>
+            <h1>Betta</h1>
+        </div>
+        {# each checkbox gets its own name so the server can check all nine tiles #}
+        <div class="photos">
+            {% for photo in photos %}
+            <label class="photo">
+                <input type="checkbox" name="photo{{ loop.index0 }}" value="yes">
+                <span><img src="{{ photo.image }}" alt="{{ photo.label }}"></span>
+            </label>
+            {% endfor %}
+        </div>
+        {% if message %}<p class="message">{{ message }}</p>{% endif %}
+        <div class="buttons"><button type="submit">Verify</button></div>
+    </form>
+</section>
+
+{% endblock %}

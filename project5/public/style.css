@@ -1,0 +1,381 @@
+@font-face {
+    font-family: "Desktop";
+    src: url("/fonts/ms-sans-serif.woff2") format("woff2");
+    font-weight: normal;
+}
+@font-face {
+    font-family: "Desktop";
+    src: url("/fonts/ms-sans-serif-bold.woff2") format("woff2");
+    font-weight: bold;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #252525 url("/images/desktop-background.jpg") center / cover no-repeat fixed;
+    color: #202020;
+    font-family: "Desktop", Arial, sans-serif;
+    font-size: 18px;
+}
+p {
+    line-height: 1.4;
+}
+h1 {
+    font-size: 26px;
+    margin: 8px 0 16px;
+}
+main {
+    padding: 35px 24px 110px 405px;
+}
+
+/* desktop shortcuts share one icon stylebutcolumn positions differ*/
+.icons, .apps {
+    position: fixed;
+    top: 24px;
+}
+.icons {
+    left: 20px;
+    width: 120px;
+}
+.apps {
+    left: 150px;
+    width: 240px;
+    display: grid;
+    grid-template-columns: 120px 120px;
+}
+.shortcut {
+    display: block;
+    margin-bottom: 30px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-shadow: 1px 1px #172d51;
+}
+.shortcut span {
+    display: block;
+}
+.icon {
+    display: block;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 8px;
+}
+
+/* reference to some styling from 98.css (https://jdan.github.io/98.css/).
+   light top/left edges and dark bottom/right edges give the raised kinda look */
+.window, button, .button, .close {
+    background: #c0c0c0;
+    border: 2px solid;
+    border-color: white #808080 #808080 white;
+}
+.window {
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 4px;
+    border-color: white #404040 #404040 white;
+    box-shadow: 3px 3px #17243d;
+}
+.bar, .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.bar {
+    gap: 10px;
+    padding: 5px 7px;
+    background: #000080;
+    color: white;
+    font-weight: bold;
+}
+button, .button {
+    display: inline-block;
+    cursor: pointer;
+    padding: 7px 14px;
+    font: inherit;
+    font-weight: bold;
+    color: #202020;
+    text-decoration: none;
+}
+/* pressing swaps the same two border colors */
+button:active, .button:active {
+    border-color: #808080 white white #808080;
+}
+.close {
+    padding: 0 4px;
+    color: #111;
+    text-decoration: none;
+    font-size: 22px;
+    line-height: 20px;
+}
+.menu {
+    padding: 7px 10px;
+    border-bottom: 2px groove #eee;
+}
+.inside {
+    padding: 28px;
+    background: white;
+    min-height: 200px;
+}
+.giftWin {
+    max-width: 710px;
+    margin-top: 75px;
+}
+.cats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 18px;
+    margin: 18px 0;
+    background: #e4e4e4;
+    text-align: center;
+}
+
+/* reveal folders by adding a class in main.js */
+.jokeWin, .bdayPop {
+    display: none;
+}
+.jokeWin {
+    max-width: 500px;
+    margin-top: 80px;
+}
+.name {
+    padding: 12px;
+}
+.name label {
+    display: block;
+    margin: 14px 0 7px;
+}
+.name input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 7px;
+    font: inherit;
+    border: 2px inset #eee;
+    background: white;
+}
+.bdayPop {
+    position: fixed;
+    width: 340px;
+    max-width: 90%;
+    z-index: 10;
+}
+.firPopup {
+    top: 12%;
+    left: 15%;
+}
+.secPopup {
+    top: 27%;
+    left: 33%;
+}
+.thrPopup {
+    width: 520px;
+    top: 34%;
+    left: 35%;
+}
+.bdayPop .inside {
+    min-height: 90px;
+    padding: 18px;
+}
+.thrPopup h1 {
+    color: #c00000;
+}
+.thrPopup .inside {
+    min-height: 180px;
+    padding: 28px;
+}
+.bdayPop h1 {
+    font-size: 24px;
+}
+.bdayPop.show, .jokeWin.show {
+    display: block;
+}
+.closed, .bdayPop.closed {
+    display: none;
+}
+.closed.show {
+    display: block;
+}
+
+/* the checkbox handles selection captcha*/
+.captcha {
+    max-width: 490px;
+}
+.prompt {
+    background: #003db5;
+    color: white;
+    padding: 13px;
+    margin: 0 8px 8px;
+}
+.prompt p {
+    margin: 0;
+    font-size: 16px;
+}
+.photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    padding: 0 8px;
+}
+.photo {
+    position: relative;
+    cursor: pointer;
+    min-width: 0;
+}
+.photo input {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    margin: 0;
+    z-index: 1;
+}
+.photo span {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    aspect-ratio: 1;
+    background: #e6e4df;
+    text-align: center;
+    border: 2px inset #eee;
+    font-size: 16px;
+}
+.photo img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.message {
+    padding: 0 12px;
+    min-height: 40px;
+    font-size: 16px;
+}
+.buttons {
+    gap: 12px;
+    padding: 10px;
+    border-top: 2px groove #eee;
+}
+
+/* 1 photo is open at a time 6 links */
+.viewer {
+    max-width: 900px;
+}
+.tools, .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tools {
+    gap: 14px;
+    padding: 9px;
+}
+.stage {
+    height: 500px;
+    background: #eee;
+    border: 2px inset white;
+}
+.stage img {
+    max-width: 100%;
+    max-height: 100%;
+}
+.filmstrip {
+    display: flex;
+    gap: 6px;
+    padding: 10px;
+    overflow-x: auto;
+    border-top: 2px groove white;
+}
+.thumbnail {
+    display: block;
+    background: white;
+    border: 2px solid #808080;
+    padding: 3px;
+}
+.thumbnail.selected {
+    border-color: #000080;
+    background: #c6d4f5;
+}
+.thumbnail img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+}
+.caption {
+    padding: 14px 18px;
+    background: white;
+    border: 2px inset white;
+}
+.caption h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+.caption p {
+    margin: 0 0 16px;
+}
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    background: #c0c0c0;
+    border-top: 3px outset #eee;
+}
+.taskbar form {
+    margin: 0 0 0 auto;
+}
+.date {
+    border: 2px inset #eee;
+    padding: 7px 10px;
+    white-space: nowrap;
+}
+
+/*  unlocked folders glow so he knows they can open now, not sure if this is necc*/
+.glow .icon {
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 2px #fff6a0);
+    }
+    to {
+        filter: drop-shadow(0 0 12px #fff6a0);
+    }
+}
+
+.envelope {
+    text-align: center;
+    padding: 25px 0;
+}
+.envelope img {
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.memoPic {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+}
+
+.cake {
+    text-align: center;
+}
+.cake img {
+    display: block;
+    max-width: 100%;
+    max-height: 480px;
+    margin: 15px auto;
+}

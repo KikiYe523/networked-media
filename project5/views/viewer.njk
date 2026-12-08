@@ -1,0 +1,29 @@
+{% extends "layouts/base.njk" %}
+{% set unlocked = true %}
+{% block title %}Betta: Picture Viewer{% endblock %}
+{% block content %}
+<section class="window viewer">
+    <div class="bar"><span>{{ photo.label }}: Picture Viewer</span><a class="close" href="/desktop" aria-label="Close viewer">×</a></div>
+    <div class="menu">Photos / Betta</div>
+    <div class="stage"><img src="{{ photo.image }}" alt="{{ photo.label }}"></div>
+    <div class="tools">
+        {% if number > 1 %}<a class="button" href="/photo/{{ previous }}">Previous</a>{% else %}<button disabled>Previous</button>{% endif %}
+        <span>{{ number }} of {{ total }}</span>
+        {% if number < total %}<a class="button" href="/photo/{{ next }}">Next</a>{% else %}<button disabled>Next</button>{% endif %}
+    </div>
+    {# thumbnail click can also open#}
+    <div class="filmstrip">
+        {% for memory in memories %}
+        <a class="thumbnail{% if loop.index == number %} selected{% endif %}" href="/photo/{{ loop.index }}" aria-label="View {{ memory.label }}"><img src="{{ memory.image }}" alt="{{ memory.label }}"></a>
+        {% endfor %}
+    </div>
+    <div class="caption"><h2>{{ photo.label }}</h2>{% for paragraph in photo.memo %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if photo.label == 'Canyon' %}
+        <img class="memoPic" src="/images/memories/stars.jpg" alt="Under the stars">
+        <img class="memoPic" src="/images/memories/arch.jpg" alt="At the arch">
+        {% elif photo.label == 'Project' %}
+        <img class="memoPic" src="/images/memories/controller.jpg" alt="Your controller">
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
